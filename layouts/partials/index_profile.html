@@ -1,0 +1,138 @@
+{{- /* Custom academic homepage. Overrides PaperMod's profile partial. */ -}}
+{{- $p := site.Params.profileMode -}}
+<div class="home">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-kicker">Computer vision · 3D human motion · Generative models</p>
+      <h1 class="hero-name">{{ $p.title | default site.Title }}</h1>
+      <p class="hero-role">Engineering Analyst, NLP team, <strong>Goldman Sachs</strong></p>
+      <div class="hero-bio">
+        <p>
+          I did a dual degree (B.Tech + MS by Research) in Computer Science at
+          <strong>IIIT Hyderabad</strong>, where I worked at
+          <a href="https://cvit.iiit.ac.in/">CVIT</a> with
+          Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri. My thesis,
+          <em>Towards Natural Sign Language Generation</em>, looks at turning
+          text into fluid sign language, as video and as 3D body motion.
+        </p>
+        <p>
+          I'm interested in 3D human motion generation, diffusion models for
+          video and motion, and vision-language models.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "cv.pdf" | relURL }}">CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=zoMCXlcAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a class="btn" href="https://github.com/AparnaAgrawal02" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:aparna.agrawal20@gmail.com">Email</a>
+      </div>
+      {{- partial "social_icons.html" -}}
+    </div>
+    <div class="hero-photo">
+      {{- $photos := slice "fort" "boat" "smile" "convocation" "beanie" "stage" }}
+      <button type="button" id="photo-shuffle" class="photo-btn" title="Click for another photo" aria-label="Show another photo"
+        data-photos='{{ range $i, $n := $photos }}{{ if $i }},{{ end }}{{ printf "images/profile/%s.jpg" $n | relURL }}{{ end }}'>
+        <img id="hero-img" draggable="false" src="{{ $p.imageUrl | relURL }}" alt="{{ $p.imageTitle | default "Aparna Agrawal" }}" width="260" height="260" />
+      </button>
+      <span class="photo-hint">click me</span>
+    </div>
+    <script>
+    (function () {
+      var btn = document.getElementById('photo-shuffle');
+      var img = document.getElementById('hero-img');
+      if (!btn || !img) return;
+      var list = btn.dataset.photos.split(',');
+      var cur = 0;
+      list.slice(1).forEach(function (u) { var i = new Image(); i.src = u; });
+      btn.addEventListener('click', function () {
+        var next;
+        do { next = Math.floor(Math.random() * list.length); } while (next === cur && list.length > 1);
+        cur = next;
+        img.classList.add('swap');
+        setTimeout(function () { img.src = list[cur]; img.classList.remove('swap'); }, 180);
+      });
+    })();
+    </script>
+  </section>
+
+  <section class="home-section">
+    <div class="chips">
+      <span class="chip">3D human motion generation</span>
+      <span class="chip">Sign language generation</span>
+      <span class="chip">Diffusion models</span>
+      <span class="chip">Vision-language models</span>
+      <span class="chip">SMPL-X / FLAME</span>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2>News</h2>
+      <a class="section-more" href="{{ "news/" | relURL }}">All news →</a>
+    </div>
+    <ul class="home-news">
+      <li><span class="hn-date">2026</span><span>Reviewer for <strong>ECCV 2026</strong>, <strong>BMVC 2026</strong> and <strong>ICLR 2027</strong>.</span></li>
+      <li><span class="hn-date">Dec 2025</span><span>Paper at <strong>ICVGIP 2025</strong> on scalable sign production with a co-articulated gloss dictionary. <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">Project page</a></span></li>
+      <li><span class="hn-date">Jul 2025</span><span>Joined the NLP team at <strong>Goldman Sachs</strong>, Bengaluru, as an Engineering Analyst.</span></li>
+      <li><span class="hn-date">2024</span><span>Selected to attend <strong>Google Research Week</strong>.</span></li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a class="section-more" href="{{ "publications/" | relURL }}">All publications →</a>
+    </div>
+
+    <article class="work">
+      <a class="work-media" href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">
+        <img src="{{ "images/pubs/icvgip25.jpg" | relURL }}" alt="Pipeline: text to gloss, retrieval from a co-articulated gloss database, and stitching into a continuous signing video" loading="lazy" />
+      </a>
+      <div class="work-body">
+        <span class="venue-tag">ICVGIP 2025</span>
+        <h3>Towards Scalable Sign Production: Leveraging Co-Articulated Gloss Dictionary for Fluid Sign Synthesis</h3>
+        <p class="work-authors"><strong>Aparna Agrawal</strong>, Seshadri Mazumder, C. V. Jawahar, Vinay P. Namboodiri</p>
+        <p class="work-desc">SanketVaani-1K, a 1,000-sentence ISL dataset recorded with a certified interpreter and a Deaf signer, plus a retrieval pipeline that uses a video diffusion model to generate transitions between signs. Rated highest by 12 Deaf raters.</p>
+        <div class="work-links">
+          <a href="https://doi.org/10.1145/3774521.3774576">Paper</a>
+          <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">Project page</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work">
+      <a class="work-media" href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5590235"><img src="{{ "images/pubs/glossslqa.jpg" | relURL }}" alt="A signed question is recognized, answered by an LLM, and signed back by a 3D avatar" loading="lazy" /></a>
+      <div class="work-body">
+        <span class="venue-tag">Pattern Recognition · under review</span>
+        <h3>Gloss-SLQA: A Gloss-centric Approach to Sign Language Question Answering</h3>
+        <p class="work-authors"><strong>Aparna Agrawal</strong>*, Seshadri Mazumder*, C. V. Jawahar, Vinay P. Namboodiri</p>
+        <p class="work-desc">SMPL-X and FLAME fitted to monocular video to build a 13K+ ASL gloss dictionary, rendered with Gaussian-splatting avatars, with LLM-generated vocabulary-constrained QA pairs.</p>
+        <div class="work-links">
+          <a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5590235">Preprint</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-media"><img src="{{ "images/pubs/signweave3d.jpg" | relURL }}" alt="SignWeave-3D: a text-conditioned diffusion transformer infills transitions between fixed sign units" loading="lazy" /></div>
+      <div class="work-body">
+        <span class="venue-tag">Manuscript</span>
+        <h3>SignWeave-3D: Weaving Isolated Sign Units into Continuous Co-Articulated Motion</h3>
+        <p class="work-authors"><strong>Aparna Agrawal</strong>, C. V. Jawahar, Vinay P. Namboodiri</p>
+        <p class="work-desc">Sign generation as text-conditioned masked motion infilling: retrieved signs stay fixed and a diffusion transformer generates context-aware transitions.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head"><h2>Experience</h2></div>
+    <ul class="timeline">
+      <li><span class="tl-when">2025 – now</span><span class="tl-what"><strong>Goldman Sachs</strong>, Engineering Analyst, NLP team</span></li>
+      <li><span class="tl-when">2022 – 2026</span><span class="tl-what"><strong>CVIT, IIIT Hyderabad</strong>, research with Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri</span></li>
+      <li><span class="tl-when">2024</span><span class="tl-what"><strong>Goldman Sachs</strong>, Software Development Intern</span></li>
+      <li><span class="tl-when">2023</span><span class="tl-what"><strong>Huddl.ai</strong>, AI Intern (LLM inference, 3–4× speedup)</span></li>
+    </ul>
+  </section>
+
+</div>
