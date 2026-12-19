@@ -1,0 +1,103 @@
+{{- /* Shared paper cards: homepage + publications page */ -}}
+    <article class="v2-paper">
+      <span class="vf-c tl"></span><span class="vf-c br"></span>
+      <div class="v2-paper-media">
+        <div class="v2-clip">
+          <video src="{{ "videos/icvgip_ours.mp4" | relURL }}" poster="{{ "images/pubs/icvgip_poster.jpg" | relURL }}" muted loop playsinline preload="metadata" class="v2-hover-play"></video>
+          <span class="v2-clip-label mono">▶ hover · our pipeline with FramePack</span>
+        </div>
+        <img class="v2-fig" src="{{ "images/pubs/icvgip25.jpg" | relURL }}" alt="Pipeline: text to gloss, retrieval from a co-articulated gloss database, and stitching" loading="lazy" />
+      </div>
+      <div class="v2-paper-body">
+        <span class="v2-venue">ICVGIP 2025</span>
+        <h3>Towards Scalable Sign Production: Leveraging Co-Articulated Gloss Dictionary for Fluid Sign Synthesis</h3>
+        <p class="v2-authors"><b>Aparna Agrawal</b>, Seshadri Mazumder, C. V. Jawahar, Vinay P. Namboodiri</p>
+        <dl class="v2-par">
+          <dt>problem</dt><dd>Generating Indian Sign Language video needs smooth transitions between signs, and there is very little ISL data to learn from.</dd>
+          <dt>approach</dt><dd>We recorded SanketVaani-1K, 1,000 sentences with a certified interpreter and a Deaf signer. An LLM maps text to glosses, signs are retrieved from a co-articulated dictionary, and an adapted video diffusion model (FramePack) fills in the transitions.</dd>
+          <dt>result</dt><dd>Rated highest by 12 Deaf raters: MOS <b>3.15</b> vs. 2.47 and 2.06.</dd>
+        </dl>
+        <div class="v2-links mono">
+          <a href="https://doi.org/10.1145/3774521.3774576">[paper]</a>
+          <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">[project]</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="v2-paper">
+      <span class="vf-c tl"></span><span class="vf-c br"></span>
+      <div class="v2-paper-media">
+        <div class="v2-clip">
+          <video src="{{ "videos/slqa_demo.mp4" | relURL }}" poster="{{ "images/pubs/slqa_demo_poster.jpg" | relURL }}" muted loop playsinline preload="metadata" class="v2-hover-play"></video>
+          <span class="v2-clip-label mono">▶ hover · signed question → SLQA → signed answer</span>
+        </div>
+        <div class="v2-avatars">
+          {{- range slice "asl" "bsl" "isl" }}
+          <figure><video src="{{ printf "videos/avatar_%s.mp4" . | relURL }}" poster="{{ printf "images/pubs/avatar_%s.jpg" . | relURL }}" muted loop playsinline preload="none" class="v2-auto-play"></video><figcaption class="mono">{{ upper . }}</figcaption></figure>
+          {{- end }}
+        </div>
+        <p class="v2-note mono">the same pipeline answering in American, British and Indian Sign Language (Gaussian-splatting avatars)</p>
+        <div class="v2-demo" id="slqa-demo">
+          <div class="v2-demo-head mono"><span>try the pipeline</span><button type="button" id="slqa-run" class="v2-btn solid sm">▶ run</button></div>
+          <div class="v2-step"><span class="mono">01 signed question → glosses</span>
+            <div class="glosses"><i>TRIANGLE</i><i>AREA</i><i>CALCULATE</i><i>HOW?</i></div></div>
+          <div class="v2-step"><span class="mono">02 glosses → question (LLM)</span>
+            <p class="typed" data-text="How do you calculate the area of a triangle?"></p></div>
+          <div class="v2-step"><span class="mono">03 answer (LLM)</span>
+            <p class="typed" data-text="The area of a triangle is half the product of its base and height."></p></div>
+          <div class="v2-step"><span class="mono">04 answer → glosses</span>
+            <div class="glosses"><i>TRIANGLE</i><i>AREA</i><i>EQUAL</i><i>BASE</i><i>HEIGHT</i><i>MULTIPLY</i><i>DIVIDE</i><i>2</i></div></div>
+          <div class="v2-step"><span class="mono">05 glosses → 3D avatar signs the answer</span>
+            <p class="v2-done">✓ the avatar signs it, as in the clip above</p></div>
+        </div>
+      </div>
+      <div class="v2-paper-body">
+        <span class="v2-venue">Pattern Recognition · under review</span>
+        <h3>Gloss-SLQA: A Gloss-centric Approach to Sign Language Question Answering</h3>
+        <p class="v2-authors"><b>Aparna Agrawal</b>*, Seshadri Mazumder*, C. V. Jawahar, Vinay P. Namboodiri <span class="eq">* equal contribution</span></p>
+        <dl class="v2-par">
+          <dt>problem</dt><dd>Assistants answer questions in text or speech. People who sign are left out.</dd>
+          <dt>approach</dt><dd>Read the signed question as glosses, answer it with an LLM under a constrained vocabulary, and sign the answer back with a 3D avatar. The 13K+ ASL gloss dictionary comes from fitting SMPL-X and FLAME to monocular video, rendered with Gaussian-splatting avatars.</dd>
+          <dt>result</dt><dd><b>7 of 10</b> Deaf participants found the QA idea very useful.</dd>
+        </dl>
+        <div class="v2-links mono"><a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5590235">[preprint]</a></div>
+      </div>
+    </article>
+
+    <article class="v2-paper">
+      <span class="vf-c tl"></span><span class="vf-c br"></span>
+      <div class="v2-paper-media">
+        <div class="v2-weave" id="weave">
+          <div class="v2-demo-head mono"><span>transition between two signs</span>
+            <span class="v2-toggle"><button type="button" data-mode="cut" class="on">hard cut</button><button type="button" data-mode="slerp">SLERP</button><button type="button" data-mode="weave">woven</button></span></div>
+          <svg viewBox="0 0 320 130">
+            <rect class="sign" x="6" y="18" width="100" height="94" rx="6"/>
+            <rect class="sign" x="214" y="18" width="100" height="94" rx="6"/>
+            <text x="56" y="70" text-anchor="middle">SIGN A</text><text x="264" y="70" text-anchor="middle">SIGN B</text>
+            <path id="w-cut" d="M106 40 L158 40 L162 95 L214 95"/>
+            <path id="w-slerp" d="M106 40 L214 95"/>
+            <path id="w-weave" d="M106 40 C140 40, 145 62, 160 68 S 180 95, 214 95"/>
+            <circle id="w-dot" r="5" cx="106" cy="40"/>
+          </svg>
+          <p class="v2-cap" id="w-cap"
+             data-cut="Hard cut: signs are placed end to end, so the body jumps from one to the next."
+             data-slerp="Rotation interpolation (SLERP): fills the gap smoothly, but it takes the shortest path at a constant speed. The transition looks mechanical, not like a signer."
+             data-weave="SignWeave-3D: the retrieved signs stay fixed and a diffusion model generates the transition from the text and the surrounding signs."></p>
+          <p class="v2-note mono">illustration of the idea, not model output</p>
+        </div>
+        <div class="v2-clip">
+          <video src="{{ "videos/signweave_cmp.mp4" | relURL }}" poster="{{ "images/pubs/signweave_cmp_poster.jpg" | relURL }}" muted loop playsinline preload="metadata" class="v2-hover-play"></video>
+          <span class="v2-clip-label mono">▶ hover · baselines, then MDM vs SignWeave-3D</span>
+        </div>
+      </div>
+      <div class="v2-paper-body">
+        <span class="v2-venue">Manuscript</span>
+        <h3>SignWeave-3D: Weaving Isolated Sign Units into Continuous Co-Articulated Motion</h3>
+        <p class="v2-authors"><b>Aparna Agrawal</b>, C. V. Jawahar, Vinay P. Namboodiri</p>
+        <dl class="v2-par">
+          <dt>problem</dt><dd>Stitching isolated dictionary signs end to end looks robotic, because real signers blend one sign into the next. Interpolating joint rotations (SLERP) between them was not enough either: the gap gets filled, but the motion stays mechanical.</dd>
+          <dt>approach</dt><dd>Treat sign generation as text-conditioned masked motion infilling: retrieved signs stay fixed and a diffusion transformer generates context-aware transitions in 3D.</dd>
+          <dt>result</dt><dd>Smoother co-articulation and better handling of out-of-vocabulary signs.</dd>
+        </dl>
+      </div>
+    </article>

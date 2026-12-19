@@ -1,138 +1,138 @@
-{{- /* Custom academic homepage. Overrides PaperMod's profile partial. */ -}}
+{{- /* Homepage 2.0: "motion capture studio". Overrides PaperMod's profile partial. */ -}}
 {{- $p := site.Params.profileMode -}}
-<div class="home">
+{{- $photos := slice "fort" "boat" "smile" "knitted" "convocation" "beanie" "stage" -}}
 
-  <section class="hero">
-    <div class="hero-text">
-      <p class="hero-kicker">Computer vision · 3D human motion · Generative models</p>
-      <h1 class="hero-name">{{ $p.title | default site.Title }}</h1>
-      <p class="hero-role">Engineering Analyst, NLP team, <strong>Goldman Sachs</strong></p>
-      <div class="hero-bio">
-        <p>
-          I did a dual degree (B.Tech + MS by Research) in Computer Science at
-          <strong>IIIT Hyderabad</strong>, where I worked at
-          <a href="https://cvit.iiit.ac.in/">CVIT</a> with
-          Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri. My thesis,
-          <em>Towards Natural Sign Language Generation</em>, looks at turning
-          text into fluid sign language, as video and as 3D body motion.
-        </p>
-        <p>
-          I'm interested in 3D human motion generation, diffusion models for
-          video and motion, and vision-language models.
-        </p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ "cv.pdf" | relURL }}">CV</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=zoMCXlcAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-        <a class="btn" href="https://github.com/AparnaAgrawal02" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:aparna.agrawal20@gmail.com">Email</a>
-      </div>
-      {{- partial "social_icons.html" -}}
+<div class="v2">
+
+  <!-- Keyframe timeline rail (scroll = playhead) -->
+  <nav class="v2-rail" aria-label="Sections">
+    <div class="v2-rail-track">
+      <div class="v2-rail-fill" id="v2-fill"></div>
+      <div class="v2-playhead" id="v2-playhead"><span id="v2-frame">f.000</span></div>
     </div>
-    <div class="hero-photo">
-      {{- $photos := slice "fort" "boat" "smile" "convocation" "beanie" "stage" }}
-      <button type="button" id="photo-shuffle" class="photo-btn" title="Click for another photo" aria-label="Show another photo"
-        data-photos='{{ range $i, $n := $photos }}{{ if $i }},{{ end }}{{ printf "images/profile/%s.jpg" $n | relURL }}{{ end }}'>
-        <img id="hero-img" draggable="false" src="{{ $p.imageUrl | relURL }}" alt="{{ $p.imageTitle | default "Aparna Agrawal" }}" width="260" height="260" />
-      </button>
-      <span class="photo-hint">click me</span>
+    <a class="v2-key" href="#take-hello"><i></i><b>hello</b></a>
+    <a class="v2-key" href="#take-log"><i></i><b>news</b></a>
+    <a class="v2-key" href="#take-research"><i></i><b>research</b></a>
+    <a class="v2-key" href="#take-tracks"><i></i><b>experience</b></a>
+    <a class="v2-key" href="#take-cut"><i></i><b>contact</b></a>
+  </nav>
+
+  <!-- TAKE 01: hello -->
+  <section class="v2-take v2-hero" id="take-hello">
+    <div class="vf">
+      <span class="vf-c tl"></span><span class="vf-c tr"></span><span class="vf-c bl"></span><span class="vf-c br"></span>
+
+      <div class="v2-hero-grid">
+        <div class="v2-hero-text">
+          <p class="v2-kicker mono">// 3D human motion · sign language · generative models</p>
+          <h1 class="v2-name">Aparna<br><span>Agrawal</span></h1>
+          <p class="v2-role">Engineering Analyst, NLP team at <strong>Goldman Sachs</strong>. Previously MS by Research at <strong>CVIT, IIIT Hyderabad</strong>.</p>
+          <p class="v2-bio">
+            My research is on generating human motion. For my MS thesis,
+            <em>Towards Natural Sign Language Generation</em>, I built pipelines that
+            turn text into fluid sign language, as video and as 3D body motion,
+            advised by Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri.
+            At Goldman Sachs I build NLP and LLM pipelines that classify trade-inquiry
+            messages, summarize daily conversations and turn financial documents
+            into structured trade data.
+          </p>
+          <div class="v2-actions">
+            <a class="v2-btn solid" href="{{ "cv.pdf" | relURL }}">CV ↗</a>
+            <a class="v2-btn" href="https://scholar.google.com/citations?user=zoMCXlcAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+            <a class="v2-btn" href="https://github.com/AparnaAgrawal02" target="_blank" rel="noopener">GitHub</a>
+            <a class="v2-btn" href="https://www.linkedin.com/in/aparna-agrawal-b502a4190/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="v2-btn" href="mailto:aparna.agrawal20@gmail.com">Email</a>
+          </div>
+          <div class="v2-aff">
+            <span class="mono">at</span>
+            <span class="logo-chip wide"><img src="{{ "images/logos/iiit.png" | relURL }}" alt="IIIT Hyderabad"></span>
+            <span class="logo-chip dark" title="CVIT, IIIT Hyderabad"><img src="{{ "images/logos/cvit.png" | relURL }}" alt="CVIT"></span>
+            <span class="logo-chip sq" title="Goldman Sachs"><img src="{{ "images/logos/gs.svg" | relURL }}" alt="Goldman Sachs"></span>
+          </div>
+        </div>
+
+        <div class="v2-capture">
+          <div class="v2-rig" aria-hidden="true">
+            <svg id="v2-skel" viewBox="0 -22 120 222" width="138" height="255">
+              <g class="bones"></g>
+              <circle id="j-head" r="11" class="head"/>
+              <g class="joints"></g>
+            </svg>
+            <span class="v2-tag mono">rig · wave</span>
+          </div>
+          <div class="v2-photo">
+            <button type="button" id="photo-shuffle" class="v2-photo-btn" title="Click for another photo" aria-label="Show another photo"
+              data-photos='{{ range $i, $n := $photos }}{{ if $i }},{{ end }}{{ printf "images/profile/%s.jpg" $n | relURL }}{{ end }}'>
+              <img id="hero-img" draggable="false" src="{{ $p.imageUrl | relURL }}" alt="Aparna Agrawal" width="300" height="300" />
+            </button>
+            <span class="v2-tag mono">click to shuffle <b id="v2-shot">1/{{ len $photos }}</b></span>
+          </div>
+        </div>
+      </div>
+
     </div>
-    <script>
-    (function () {
-      var btn = document.getElementById('photo-shuffle');
-      var img = document.getElementById('hero-img');
-      if (!btn || !img) return;
-      var list = btn.dataset.photos.split(',');
-      var cur = 0;
-      list.slice(1).forEach(function (u) { var i = new Image(); i.src = u; });
-      btn.addEventListener('click', function () {
-        var next;
-        do { next = Math.floor(Math.random() * list.length); } while (next === cur && list.length > 1);
-        cur = next;
-        img.classList.add('swap');
-        setTimeout(function () { img.src = list[cur]; img.classList.remove('swap'); }, 180);
-      });
-    })();
-    </script>
+
+    <div class="v2-chips mono">
+      <span>3D human motion</span><span>sign language generation</span><span>diffusion models</span>
+      <span>vision-language models</span><span>SMPL-X · FLAME</span><span>Gaussian avatars</span>
+    </div>
   </section>
 
-  <section class="home-section">
-    <div class="chips">
-      <span class="chip">3D human motion generation</span>
-      <span class="chip">Sign language generation</span>
-      <span class="chip">Diffusion models</span>
-      <span class="chip">Vision-language models</span>
-      <span class="chip">SMPL-X / FLAME</span>
-    </div>
+  <!-- TAKE 02: log -->
+  <section class="v2-take" id="take-log">
+    <header class="v2-head"><span class="mono">f.120</span><h2>News</h2><a href="{{ "news/" | relURL }}" class="mono">all news →</a></header>
+    <ol class="v2-log mono">
+      <li><time>2026</time><span>reviewing for <b>ECCV 2026</b>, <b>BMVC 2026</b> and <b>ICLR 2027</b></span></li>
+      <li><time>2025.12</time><span>paper at <b>ICVGIP 2025</b> on scalable sign production · <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">project page</a></span></li>
+      <li><time>2025.07</time><span>joined the NLP team at <b>Goldman Sachs</b>, Bengaluru</span></li>
+      <li><time>2025</time><span>reviewer for <b>CVPR 2025</b></span></li>
+      <li><time>2024</time><span>selected for <b>Google Research Week</b></span></li>
+      <li><time>2024.01</time><span>paper at <b>CODS-COMAD 2024</b> on speech enhancement for ASR</span></li>
+    </ol>
   </section>
 
-  <section class="home-section">
-    <div class="section-head">
-      <h2>News</h2>
-      <a class="section-more" href="{{ "news/" | relURL }}">All news →</a>
+  <!-- TAKE 03: research -->
+  <section class="v2-take" id="take-research">
+    <header class="v2-head"><span class="mono">f.240</span><h2>Research</h2><a href="{{ "publications/" | relURL }}" class="mono">all papers →</a></header>
+
+    {{ partial "v2-papers.html" . }}
+  </section>
+
+  <!-- TAKE 04: tracks (experience as an editing timeline) -->
+  <section class="v2-take" id="take-tracks">
+    <header class="v2-head"><span class="mono">f.360</span><h2>Experience</h2><a href="{{ "cv.pdf" | relURL }}" class="mono">full CV →</a></header>
+    <div class="v2-nle">
+      <div class="v2-ruler mono"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="v2-track"><span class="v2-tk mono">EDU</span>
+        <div class="v2-lane"><span class="v2-clipbar c1" style="--s:0.6;--e:5.55" title="IIIT Hyderabad, 2021 to 2026"><b>IIIT Hyderabad</b> · B.Tech + MS by Research, CSE</span></div></div>
+      <div class="v2-track"><span class="v2-tk mono">RES</span>
+        <div class="v2-lane"><span class="v2-clipbar c2" style="--s:1;--e:5.55" title="CVIT research, 2022 to 2026"><b>CVIT</b> · sign language, 3D motion</span></div></div>
+      <div class="v2-track"><span class="v2-tk mono">IND</span>
+        <div class="v2-lane">
+          <span class="v2-clipbar c3" style="--s:2.42;--e:2.6" title="Huddl.ai, AI Intern, Jun to Jul 2023"><b>H</b></span>
+          <span class="v2-clipbar c3" style="--s:3.33;--e:3.55" title="Goldman Sachs, SDE Intern, May to Jul 2024"><b>GS</b></span>
+          <span class="v2-clipbar c4" style="--s:4.5;--e:6" title="Goldman Sachs, Engineering Analyst, Jul 2025 to now"><b>Goldman Sachs</b> · NLP</span>
+        </div></div>
+      <div class="v2-playline" id="v2-nle-head"></div>
     </div>
-    <ul class="home-news">
-      <li><span class="hn-date">2026</span><span>Reviewer for <strong>ECCV 2026</strong>, <strong>BMVC 2026</strong> and <strong>ICLR 2027</strong>.</span></li>
-      <li><span class="hn-date">Dec 2025</span><span>Paper at <strong>ICVGIP 2025</strong> on scalable sign production with a co-articulated gloss dictionary. <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">Project page</a></span></li>
-      <li><span class="hn-date">Jul 2025</span><span>Joined the NLP team at <strong>Goldman Sachs</strong>, Bengaluru, as an Engineering Analyst.</span></li>
-      <li><span class="hn-date">2024</span><span>Selected to attend <strong>Google Research Week</strong>.</span></li>
+    <ul class="v2-legend">
+      <li><span class="logo-chip sm"><img src="{{ "images/logos/gs.svg" | relURL }}" alt="Goldman Sachs"></span><span><b>Goldman Sachs</b>, Engineering Analyst, NLP team · 2025–now. LLM summarization pipelines, trade-inquiry classification, a prompt evaluation workbench.</span></li>
+      <li><span class="logo-chip sm"><img src="{{ "images/logos/gs.svg" | relURL }}" alt="Goldman Sachs"></span><span><b>Goldman Sachs</b>, Software Development Intern · 2024. A recommendation service.</span></li>
+      <li><span class="logo-chip sm"><img src="{{ "images/logos/huddl.png" | relURL }}" alt="Huddl.ai"></span><span><b>Huddl.ai</b>, AI Intern · 2023. LLM inference optimization, 3–4× speedup.</span></li>
+      <li><span class="logo-chip dark sm"><img src="{{ "images/logos/cvit.png" | relURL }}" alt="CVIT"></span><span><b>CVIT, IIIT Hyderabad</b>, research · 2022–2026. Also reviewer for CVPR, ECCV, BMVC and ICLR.</span></li>
     </ul>
   </section>
 
-  <section class="home-section">
-    <div class="section-head">
-      <h2>Selected work</h2>
-      <a class="section-more" href="{{ "publications/" | relURL }}">All publications →</a>
+  <!-- TAKE 05: cut -->
+  <section class="v2-take v2-cut" id="take-cut">
+    <p class="mono">f.480</p>
+    <h2>Let's talk.</h2>
+    <p>Happy to chat about motion generation, sign language, or anything where vision meets language.</p>
+    <div class="v2-actions center">
+      <a class="v2-btn solid" href="mailto:aparna.agrawal20@gmail.com">Say hi</a>
+      <a class="v2-btn" href="https://twitter.com/Aparna10401" target="_blank" rel="noopener">Twitter</a>
+      <a class="v2-btn" href="https://github.com/AparnaAgrawal02" target="_blank" rel="noopener">GitHub</a>
     </div>
-
-    <article class="work">
-      <a class="work-media" href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">
-        <img src="{{ "images/pubs/icvgip25.jpg" | relURL }}" alt="Pipeline: text to gloss, retrieval from a co-articulated gloss database, and stitching into a continuous signing video" loading="lazy" />
-      </a>
-      <div class="work-body">
-        <span class="venue-tag">ICVGIP 2025</span>
-        <h3>Towards Scalable Sign Production: Leveraging Co-Articulated Gloss Dictionary for Fluid Sign Synthesis</h3>
-        <p class="work-authors"><strong>Aparna Agrawal</strong>, Seshadri Mazumder, C. V. Jawahar, Vinay P. Namboodiri</p>
-        <p class="work-desc">SanketVaani-1K, a 1,000-sentence ISL dataset recorded with a certified interpreter and a Deaf signer, plus a retrieval pipeline that uses a video diffusion model to generate transitions between signs. Rated highest by 12 Deaf raters.</p>
-        <div class="work-links">
-          <a href="https://doi.org/10.1145/3774521.3774576">Paper</a>
-          <a href="https://aparnaagrawal02.github.io/Towards-Scalable-Sign-Production-Leveraging-Co-Articulated-Gloss-Dictionary-for-Fluid-Sign-Synthesis/">Project page</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="work">
-      <a class="work-media" href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5590235"><img src="{{ "images/pubs/glossslqa.jpg" | relURL }}" alt="A signed question is recognized, answered by an LLM, and signed back by a 3D avatar" loading="lazy" /></a>
-      <div class="work-body">
-        <span class="venue-tag">Pattern Recognition · under review</span>
-        <h3>Gloss-SLQA: A Gloss-centric Approach to Sign Language Question Answering</h3>
-        <p class="work-authors"><strong>Aparna Agrawal</strong>*, Seshadri Mazumder*, C. V. Jawahar, Vinay P. Namboodiri</p>
-        <p class="work-desc">SMPL-X and FLAME fitted to monocular video to build a 13K+ ASL gloss dictionary, rendered with Gaussian-splatting avatars, with LLM-generated vocabulary-constrained QA pairs.</p>
-        <div class="work-links">
-          <a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5590235">Preprint</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="work">
-      <div class="work-media"><img src="{{ "images/pubs/signweave3d.jpg" | relURL }}" alt="SignWeave-3D: a text-conditioned diffusion transformer infills transitions between fixed sign units" loading="lazy" /></div>
-      <div class="work-body">
-        <span class="venue-tag">Manuscript</span>
-        <h3>SignWeave-3D: Weaving Isolated Sign Units into Continuous Co-Articulated Motion</h3>
-        <p class="work-authors"><strong>Aparna Agrawal</strong>, C. V. Jawahar, Vinay P. Namboodiri</p>
-        <p class="work-desc">Sign generation as text-conditioned masked motion infilling: retrieved signs stay fixed and a diffusion transformer generates context-aware transitions.</p>
-      </div>
-    </article>
   </section>
-
-  <section class="home-section">
-    <div class="section-head"><h2>Experience</h2></div>
-    <ul class="timeline">
-      <li><span class="tl-when">2025 – now</span><span class="tl-what"><strong>Goldman Sachs</strong>, Engineering Analyst, NLP team</span></li>
-      <li><span class="tl-when">2022 – 2026</span><span class="tl-what"><strong>CVIT, IIIT Hyderabad</strong>, research with Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri</span></li>
-      <li><span class="tl-when">2024</span><span class="tl-what"><strong>Goldman Sachs</strong>, Software Development Intern</span></li>
-      <li><span class="tl-when">2023</span><span class="tl-what"><strong>Huddl.ai</strong>, AI Intern (LLM inference, 3–4× speedup)</span></li>
-    </ul>
-  </section>
-
 </div>
+
