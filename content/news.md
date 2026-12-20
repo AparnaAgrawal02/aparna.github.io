@@ -10,7 +10,6 @@ hidemeta: true
 ---
 
 <div class="v2 v2-inner">
-<p class="v2-kicker mono">// everything, newest first</p>
 <ol class="v2-log mono v2-log-full">
 <li><time>2026</time><span><span class="tag">service</span> reviewing for <b>ECCV 2026</b>, <b>BMVC 2026</b> and <b>ICLR 2027</b>, papers on sign language generation and 3D human motion</span></li>
 <li><time>2026.06</time><span><span class="tag">thesis</span> MS by Research thesis defense at <b>IIIT Hyderabad (CVIT)</b>: <i>Towards Natural Sign Language Generation: Scalable and Fluid Sign Synthesis for Inclusive Communication</i></span></li>

@@ -11,13 +11,11 @@ hidemeta: true
 
 <div class="v2 v2-inner v2-about">
 
-<p class="v2-kicker mono">// the longer version</p>
-
 <p class="v2-lede">I'm an Engineering Analyst on the NLP team at <b>Goldman Sachs</b>. Before that I did a dual degree, a B.Tech and an MS by Research in Computer Science, at <b>IIIT Hyderabad</b>, where I worked at <b>CVIT</b> with Prof. C. V. Jawahar and Dr. Vinay P. Namboodiri.</p>
 
 <h2>Research</h2>
 
-<p>My research is on generating human motion, mostly through sign language. Sign language is a hard and useful test case: meaning lives in the hands, the face and the timing between signs, and small mistakes are easy for a Deaf viewer to spot.</p>
+<p>My research is on generating human motion, mostly through sign language. In sign language the hands, the face and the timing between signs all carry meaning, and Deaf viewers notice small mistakes quickly.</p>
 
 <p>My MS thesis, <i>Towards Natural Sign Language Generation: Scalable and Fluid Sign Synthesis for Inclusive Communication</i>, went from 2D video to 3D motion:</p>
 

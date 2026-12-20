@@ -11,7 +11,7 @@ hidemeta: true
 
 <div class="v2 v2-inner">
 
-<p class="v2-kicker mono">// papers · * denotes equal contribution · also on <a href="https://scholar.google.com/citations?user=zoMCXlcAAAAJ&hl=en">Google Scholar</a></p>
+<p class="v2-kicker mono">* denotes equal contribution · also on <a href="https://scholar.google.com/citations?user=zoMCXlcAAAAJ&hl=en">Google Scholar</a></p>
 
 <div class="v2-year mono">2025 – 2026</div>
 
@@ -20,7 +20,6 @@ hidemeta: true
 <div class="v2-year mono">thesis</div>
 
 <article class="v2-paper compact">
-  <span class="vf-c tl"></span><span class="vf-c br"></span>
   <div class="v2-paper-body">
     <span class="v2-venue">MS by Research thesis · IIIT Hyderabad</span>
     <h3>Towards Natural Sign Language Generation: Scalable and Fluid Sign Synthesis for Inclusive Communication</h3>
@@ -32,7 +31,6 @@ hidemeta: true
 <div class="v2-year mono">2024</div>
 
 <article class="v2-paper compact">
-  <span class="vf-c tl"></span><span class="vf-c br"></span>
   <div class="v2-paper-body">
     <span class="v2-venue">CODS-COMAD 2024</span>
     <h3>An Approach for Speech Enhancement in Low SNR Environments using Granular Speaker Embedding to Enhance ASR</h3>

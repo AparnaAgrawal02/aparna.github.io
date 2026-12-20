@@ -334,3 +334,9 @@ body:has(.v2-inner) .post-header { margin-bottom: 10px; }
 .v2-proj .mono { display: block; color: var(--hl); margin: 2px 0 8px; }
 .v2-proj p { font-size: .9rem; margin: 0 !important; line-height: 1.55; }
 .v2-about a { color: var(--accent); }
+
+/* --- plainer look: solid name, no grid, no corner brackets --- */
+body:has(.v2) { background-image: none !important; }
+.v2-name span { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--accent) !important; }
+.vf-c { display: none !important; }
+.v2-head > span.mono:empty { display: none; }
